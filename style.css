@@ -1,0 +1,642 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    background-color: black;
+    color: white;
+}
+
+.container {
+    display: flex;
+    height: 100vh;
+}
+
+.sidebar{
+    width: 400px;
+    background-color: #121212;
+    padding: 24px 24px 90px 24px;
+    display: flex;
+    flex-direction: column;
+}
+
+/*Logo Spotify*/
+.logo i {
+  font-size: 30px; 
+  margin-bottom: 20px;
+}
+
+.nav-library {
+  display: flex;
+  align-items: baseline; /* alinha melhor texto e ícone */
+  justify-content: space-between;
+  font-weight: bold;
+  margin-bottom: 20px;
+  cursor: pointer;
+  padding-right: 4px; /* dá um respiro à direita */
+}
+
+.nav-library p {
+  margin: 0;
+  font-size: 14px;
+  transform: translateY(1px); /* microajuste para nivelar com o + */
+}
+
+.nav-library i {
+  font-size: 12px; /* mesmo tamanho do original */
+  color: #b3b3b3;
+  transition: color 0.2s;
+}
+
+.nav-library i:hover {
+  color: #fff;
+}
+
+
+/*Parte esquerda do painel */
+
+.fa-solid fa-plus{
+    margin-left: 40px;
+}
+
+.nav-playlist {
+    background-color: #242424;
+    padding: 16px;
+    border-radius: 8px;
+    margin-top: 40px;
+    margin-bottom: 16px;
+}
+
+.nav-podcast {
+    background-color: #242424;
+    padding: 16px;
+    border-radius: 8px;
+}
+
+.nav-playlist button, .nav-podcast button {
+    background-color: #fff;
+    color: #000;
+    border: none;
+    padding: 8px 10px;
+    margin-top: 16px;
+    cursor: pointer;
+    font-size: 12px;
+    border-radius: 20px;
+}
+
+.nav-playlist p, .nav-podcast p {
+    font-size: 12px;
+}
+
+
+.nav-footer{
+    margin-top: auto;
+}
+
+
+.nav-footer a{
+    color: #a7a7a7;
+    text-decoration: none;
+    font-size: 12px;
+    margin-right:12px;
+    margin-bottom:0px;
+}
+
+/* --- Botão de idioma (Português do Brasil) --- */
+.nav-lang-button {
+  align-self: center; /* centraliza horizontalmente */
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #727272;
+  border-radius: 20px;
+  background: none;
+  color: #fff;
+  padding: 8px 16px;
+  font-size: 14px;
+  margin-top: 20px;
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.nav-lang-button:hover {
+  border-color: #fff;
+  transform: scale(1.05);
+}
+
+.nav-lang-button i {
+  font-size: 14px;
+}
+
+main{
+    padding: 24px;
+    flex-grow: 1;
+    overflow-y: auto;
+}
+
+/* Barra de Pesquisa */
+.search-bar{
+   display: flex;
+   align-items: center;
+   background-color: #242424; 
+   padding: 8px 12px;
+   border-radius: 20px;
+   width: 300px;
+}
+
+/*  Container do header */
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  position: absolute;
+  top: 20px;
+  right: 40px; 
+}
+
+/* Botão "Inscreva-se" */
+.sign-up {
+  background: transparent;
+  border: none;
+  color: #a7a7a7;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.sign-up:hover {
+  color: #fff; 
+}
+
+/* Botão "Entrar" */
+.to-enter {
+  background: #fff;
+  color: #000;
+  border: none;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 10px 28px;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.3s;
+}
+
+.to-enter:hover {
+  transform: scale(1.05);
+  background: #f0f0f0; 
+}
+
+
+.search-bar input{
+    background-color: transparent;
+    border: none;
+    color: #fff;
+    width: 100%;
+    margin-left: 10px;
+    outline: none;
+    
+}
+
+/* Layout dos artistas, albuns e musicas */
+.section {
+  margin-bottom: 40px; 
+  padding: 0 40px;
+  box-sizing: border-box;
+}
+
+.content{
+    margin-top: 10px;
+}
+
+.artists-grid, .albums-grid, .musics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.artists-grid, .albums-grid, .musics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.artists-grid div, .albums-grid div, .musics-grid div {
+  background-color: transparent;
+  border-radius: 8px;
+  overflow: hidden;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.albums-grid div:hover, .musics-grid div:hover {
+  transform: scale(1.05);
+}
+
+.artist-card:hover img {
+  opacity: 0.6;
+}
+
+.artist-card:hover .play-btn {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/*Ajustes de imagens */
+
+.artists-grid img {
+  width: 100%;
+  aspect-ratio: 1 / 1;   
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+
+ .albums-grid img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.artists-grid p:first-child, .albums-grid p:first-child {
+  font-weight: 600;
+  color: #fff;
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+.artists-grid p:last-child, .albums-grid p:last-child {
+  color: #b3b3b3;
+  font-size: 12px;
+}
+
+
+.album-image-container {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.album-image-container img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 8px;
+  transition: opacity 0.3s ease;
+}
+
+/* Surgimento do botão do spotify */
+
+.play-btn {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  background-color: #1db954; 
+  border: none;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgb(24, 24, 24);
+  font-size: 20px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.album-card:hover .play-btn {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.album-card:hover img {
+  opacity: 0.6; 
+}
+
+
+.artista-image-container {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.artista-image-container img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 8px;
+  transition: opacity 0.3s ease;
+}
+
+.artista-image-container {
+  position: relative;
+  border-radius: 50%; 
+  overflow: hidden;
+  width: 180px; 
+  height: 180px;
+  margin: 0 auto; 
+}
+
+.artista-image-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%; 
+  transition: opacity 0.3s ease;
+}
+
+.play-btn {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  background-color: #1db954; 
+  border: none;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: black;
+  font-size: 20px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.artist-card:hover .play-btn {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.artist-card:hover img {
+  opacity: 0.6; }
+.artists-grid {
+  display: flex;
+  overflow-x: auto;
+  gap: 24px;
+  padding: 20px 40px; 
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory; 
+}
+
+.artists-grid::-webkit-scrollbar {
+  display: none;
+}
+
+.artist-card {
+  flex: 0 0 auto;
+  text-align: center;
+  scroll-snap-align: start;
+}
+
+.artista-image-container {
+  position: relative;
+  border-radius: 50%;
+  overflow: hidden;
+  width: 180px;
+  height: 180px;
+  margin: 0 auto 10px auto;
+}
+
+.artista-image-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  transition: opacity 0.3s ease;
+}
+
+.music-image-container {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.music-image-container img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 8px;
+  transition: opacity 0.3s ease;
+}
+
+.play-btn {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  background-color: #1db954;
+  border: none;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: black;
+  font-size: 20px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.music-card:hover .play-btn {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.music-card:hover img {
+  opacity: 0.6; /
+}
+
+/* Álbuns Populares - Carrossel corrigido */
+.albums-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-left: 0; 
+}
+
+.albums-grid {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  width: 100%;
+  padding: 10px 0;
+  margin-left: 0;
+}
+
+.albums-grid::-webkit-scrollbar {
+  display: none;
+}
+
+.album-card {
+  flex: 0 0 auto;
+  width: 160px;
+  text-align: center;
+}
+
+.album-image-container img {
+  width: 100%;
+  border-radius: 8px;
+}
+
+.scroll-btn {
+  background: rgba(0, 0, 0, 0.6);
+  border: none;
+  color: white;
+  font-size: 22px;
+  cursor: pointer;
+  position: absolute;
+  z-index: 2;
+  padding: 8px 12px;
+  border-radius: 50%;
+  transition: background 0.3s;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.scroll-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.scroll-btn.left {
+  left: -20px;
+}
+
+.scroll-btn.right {
+  right: -20px;
+}
+/* Musicas - Carrossel corrigido */
+.musics-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-left: 0;
+}
+
+.musics-grid {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  width: 100%;
+  padding: 10px 0;
+  margin-left: 0;
+}
+
+.musics-grid::-webkit-scrollbar {
+  display: none;
+}
+
+.music-card {
+  flex: 0 0 auto;
+  width: 160px;
+  text-align: center;
+}
+
+.music-image-container img {
+  width: 100%;
+  border-radius: 8px;
+}
+
+.scroll-btn {
+  background: rgba(0, 0, 0, 0.6);
+  border: none;
+  color: white;
+  font-size: 22px;
+  cursor: pointer;
+  position: absolute;
+  z-index: 2;
+  padding: 8px 12px;
+  border-radius: 50%;
+  transition: background 0.3s;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.scroll-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.scroll-btn.left {
+  left: -20px;
+}
+
+.scroll-btn.right {
+  right: -20px;
+}
+
+/* ===== Artistas - Carrossel corrigido ===== */
+.artists-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-left: 0; 
+}
+
+.artists-grid {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  width: 100%;
+  padding: 10px 0; 
+  margin-left: 0;
+}
+
+.artists-grid::-webkit-scrollbar {
+  display: none;
+}
+
+/* Contêiner geral dos artistas */
+.artists-container {
+  position: relative;
+  display: flex;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  gap: 20px;
+  padding: 20px 0px; 
+}
+
+/* Setas do carrossel */
+.scroll-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.6);
+  border: none;
+  color: white;
+  font-size: 22px;
+  cursor: pointer;
+  z-index: 5; 
+  padding: 10px 14px;
+  border-radius: 50%;
+  transition: background 0.3s;
+}
+
+.scroll-btn.left {
+  left: 10px; 
+}
+
+.scroll-btn.right {
+  right: 10px;
+}
+
+.scroll-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}

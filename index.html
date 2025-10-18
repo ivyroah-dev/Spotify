@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="Português">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://kit.fontawesome.com/36b9000267.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="style.css">
+    <title>DevClub - Music</title>
+</head>
+<body>
+    <div class="container">
+        <nav class="sidebar">
+            <div class="logo">
+             <i class="fa-brands fa-spotify"></i>
+            </div>
+            <div class="nav-library">                
+                <p>Sua Biblioteca</p>
+                <i class="fa-solid fa-plus"></i>
+            </div>
+            <div class="nav-playlist">
+                <h5>Crie a sua primeira playlist</h5>
+                <p>É fácil, vamos te ajudar.</p>
+                <button>Criar playlist</button>
+            </div>
+            <div class="nav-podcast">
+                <h5>Que tal seguir um podcast?</h5>
+                <p>Avisaremos sobre os nossos episódios.</p>
+                <button>Explore podcast</button>
+            </div>
+            <div class="nav-footer">
+                <a href="">Legal</a>
+                <a href="">Centro de Privacidade</a>
+                <a href="">Política de Privacidade</a>
+                <a href="">Cookies</a>
+                <a href="">Sobre anúncios</a>
+                <a href="">Acessibilidade</a>
+            </div>
+            <button class="nav-lang-button">
+                    <i class="fa-solid fa-globe"></i>
+                    Português do Brasil
+            </button>
+        </nav>
+            <main>
+                <header class="search-bar">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input placeholder="O que você quer ouvir?">
+                </header>
+
+                <div class="header-right">
+                    <button class="sign-up">Inscreva-se</button>
+                    <button class="to-enter">Entrar</button>
+                </div>
+                
+                <section class="content">
+                    
+                    <h2>Artistas Populares</h2>
+                    <div class="artists-container">
+	                <button class="scroll-btn left"> <i class="fa-solid fa-chevron-left"></i> </button>
+
+                    <div class="artists-grid"></div>
+
+	                <button class="scroll-btn right"><i class="fa-solid fa-chevron-right"></i></button>
+	                </div>
+
+                        <!-- Inserir dados com JS-->
+
+                    <h2>Álbuns Populares</h2>
+                    <div class="albums-container">
+                        <button class="scroll-btn left"><i class="fa-solid fa-chevron-left"></i></button>
+
+                        <div class="albums-grid"></div>
+
+                         <button class="scroll-btn right"><i class="fa-solid fa-chevron-right"></i></button>
+                        </div>
+
+                        <!-- Inserir dados com JS-->
+
+                    <h2>Músicas que talvez você goste</h2>
+                    <div class="musics-container">
+                    	<button class="scroll-btn left"> <i class="fa-solid fa-chevron-left"></i> </button>
+
+                        <div class="musics-grid"></div>
+                        
+	                    <button class="scroll-btn right"><i class="fa-solid fa-chevron-right"></i></button>
+                        </div>
+
+                    <!-- Inserir dados com JS -->
+                </section>
+
+            </main>
+    </div>
+</body>
+<script src="scripts.js"></script>
+</html>
+
